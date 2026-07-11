@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vẻ Đẹp Tây Bắc Music</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+header{
+    background:#1db954;
+    padding:18px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+.upload{
+    margin-bottom:20px;
+}
+.song{
+    background:#222;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+}
+.song h3{
+    margin:0 0 10px;
+}
+audio{
+    width:100%;
+}
+button{
+    background:#1db954;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    opacity:0.9;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+🎵 Vẻ Đẹp Tây Bắc Music
+</header>
+
+<div class="container">
+
+<div class="upload">
+<input type="file" id="upload" accept="audio/*" multiple>
+</div>
+
+<div id="songs"></div>
+
+</div>
+
+<script>
+
+const upload=document.getElementById("upload");
+const songs=document.getElementById("songs");
+
+upload.addEventListener("change",function(){
+
+for(let file of this.files){
+
+let url=URL.createObjectURL(file);
+
+let div=document.createElement("div");
+div.className="song";
+
+div.innerHTML=`
+<h3>${file.name}</h3>
+<audio controls>
+<source src="${url}">
+</audio>
+`;
+
+songs.appendChild(div);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
